@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video Grabber</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="20" height="20">
+    <div class="titles">
+      <h1>Video Grabber</h1>
+      <div id="host" class="host"></div>
+    </div>
+    <button id="rescan" class="ghost" title="Scan the page again">Rescan</button>
+  </header>
+
+  <main id="list"><div id="yt" class="yt" hidden></div></main>
+
+  <div id="hint" class="hint" hidden></div>
+
+  <section id="empty" class="empty" hidden>
+    <div class="empty-title">No videos found yet</div>
+    <ul>
+      <li>Press play on the video, then open this again.</li>
+      <li>Opened the page before installing this? Reload the page.</li>
+    </ul>
+  </section>
+
+  <section id="recordBar" class="recordbar" hidden>
+    <div class="recordtext"><strong>Can't download it?</strong> Record it at full quality instead.</div>
+    <button id="record" class="rec">● Record</button>
+  </section>
+
+  <div id="helperHint" class="hint" hidden>
+    For YouTube and 1,800+ other sites at their best quality, double-click <strong>Install.cmd</strong> in the
+    <strong>helper</strong> folder once, then reload the extension.
+  </div>
+
+  <footer>
+    <label class="toggle"><input type="checkbox" id="saveAs"> Ask where to save</label>
+    <span id="count" class="count"></span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

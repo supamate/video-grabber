@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video Grabber: downloading</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="downloader.css">
+</head>
+<body>
+  <div class="panel">
+    <div class="brand"><img src="icons/icon32.png" alt="" width="18" height="18"> Video Grabber</div>
+    <h1 id="title">Preparing…</h1>
+    <div id="sub" class="sub"></div>
+
+    <div class="bar"><div id="fill" class="fill"></div></div>
+    <div class="stats">
+      <span id="status">Reading playlist…</span>
+      <span id="numbers"></span>
+    </div>
+
+    <div id="message" class="message" hidden></div>
+    <pre id="cmd" class="cmd" hidden></pre>
+
+    <div class="actions">
+      <button id="cancel" class="secondary">Cancel</button>
+      <button id="save" class="primary" hidden>Save file</button>
+      <button id="show" class="primary" hidden>Show in folder</button>
+      <button id="close" class="secondary" hidden>Close tab</button>
+    </div>
+    <p class="foot">Keep this tab open until it finishes. You can switch to other tabs.</p>
+  </div>
+  <script type="module" src="downloader.js"></script>
+</body>
+</html>
