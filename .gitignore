@@ -1,0 +1,12 @@
+# .NET build output
+helper/bin/
+helper/obj/
+*.user
+
+# Editor and OS clutter
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
