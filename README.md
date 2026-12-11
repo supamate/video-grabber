@@ -4,7 +4,7 @@ A small personal browser extension for saving videos from web pages, for offline
 
 ```
 extension/   the browser extension
-helper/      optional Windows helper that lets the extension use yt-dlp
+helper/      optional Windows helper that lets the extension download more videos
 ```
 
 ## Install
@@ -25,5 +25,4 @@ Open a page with a video, press play, then click the extension icon and pick wha
 
 ## Notes
 
-- Doesn't work with DRM-protected or encrypted content, and isn't meant to.
 - Only save videos you have the right to save, and follow each site's terms.
