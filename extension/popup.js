@@ -221,7 +221,9 @@ function updateCard(c, it) {
       if (h.encrypted) { note = 'Protected stream (DRM): can\'t be saved.'; canDownload = false; }
     } else if (h?.type === 'media') {
       parts.push('stream', formatDuration(h.duration));
-      if (it.width && it.height) parts.push(`${it.width}×${it.height}`);
+      const w = h.width || it.width;
+      const ht = h.height || it.height;
+      if (w && ht) parts.push(`${w}×${ht}`);
       if (h.encrypted) { note = 'Encrypted stream: can\'t be saved.'; canDownload = false; }
       else if (h.live) note = 'Live stream: only what\'s currently available gets saved.';
     } else if (it.hlsError) {
@@ -416,16 +418,9 @@ async function enrich() {
 }
 
 async function readHls(url) {
-  try {
-    const res = await fetch(url, { credentials: 'include' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const h = parseM3U8(await res.text(), res.url);
-    return h.type === 'master'
-      ? { hls: { type: 'master', variants: h.variants, audio: h.audio, encrypted: h.encrypted } }
-      : { hls: { type: 'media', encrypted: h.encrypted, live: h.live, duration: h.duration, segments: h.segments.length } };
-  } catch (e) {
-    return { hlsError: String(e.message || e) };
-  }
+  // The background does this, so it can ask like the page's own player when a site insists.
+  const r = await chrome.runtime.sendMessage({ type: 'hlsInfo', url, page: tab.url }).catch(() => null);
+  return r || { hlsError: 'no answer' };
 }
 
 // ---------- actions ----------

@@ -327,7 +327,7 @@ function esds({ profile, rateIndex, channels }) {
 }
 
 /** Reads the picture size out of an H.264 SPS. */
-function spsSize(nal) {
+export function spsSize(nal) {
   const rbsp = [];
   for (let i = 1; i < nal.length; i++) {
     if (i >= 3 && nal[i] === 3 && nal[i - 1] === 0 && nal[i - 2] === 0) continue; // emulation prevention byte
